@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Example Accordion</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .accordion {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  
+  .accordion-header {
+    background-color: #D7E7F8;
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+  }
+  
+  .accordion-header:hover {
+    background-color: #c0d6f0;
+  }
+  
+  .accordion-icon {
+    transition: transform 0.3s;
+    font-size: 20px;
+  }
+  
+  .accordion-icon.open {
+    transform: rotate(180deg);
+  }
+  
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 15px;
+  }
+  
+  .accordion-content.open {
+    max-height: 1000px;
+    padding: 15px;
+  }
+  
+  .accordion-content p {
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  
+  .accordion-content ul {
+    margin: 10px 0;
+    padding-left: 20px;
+  }
+  
+  .accordion-content li {
+    margin: 5px 0;
+  }
+  
+  .section-title {
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="accordion">
+    <div class="accordion-header" onclick="toggleAccordion()">
+      <span>Example</span>
+      <span class="accordion-icon" id="icon">▼</span>
+    </div>
+    <div class="accordion-content" id="content">
+      <p>A maintenance worker was using an angle grinder to cut metal brackets. The workstation was close to a storage shelf containing cardboard boxes and oily rags. During cutting, sparks ignited the rags, causing a small fire. Thankfully it was quickly extinguished, and no injuries occurred.</p>
+      
+      <p class="section-title">What went wrong:</p>
+      <ul>
+        <li>Work area was not cleared of combustibles</li>
+        <li>No spark shield in place</li>
+        <li>Task was considered "routine," so risks were overlooked</li>
+      </ul>
+      
+      <p class="section-title">Applying the Hierarchy of Controls:</p>
+      <p><strong>Elimination:</strong> Move grinding work to a designated metal-working area instead of near flammables.</p>
+      <p><strong>Substitution:</strong> Use a cold-cut saw to remove sparks entirely.</p>
+      <p><strong>Engineering Controls:</strong> Install spark guards and fire-resistant barriers.</p>
+      <p><strong>Administrative Controls:</strong> Pre-task hazard review, fire watch, housekeeping rules.</p>
+      <p><strong>PPE:</strong> Fire-resistant gloves, face shield, safety glasses.</p>
+    </div>
+  </div>
+
+  <script>
+    function toggleAccordion() {
+      const content = document.getElementById('content');
+      const icon = document.getElementById('icon');
+      
+      content.classList.toggle('open');
+      icon.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
