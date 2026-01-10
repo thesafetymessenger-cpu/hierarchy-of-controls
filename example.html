@@ -9,7 +9,7 @@
     font-family: Arial, sans-serif;
     max-width: 800px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 10px;
   }
   
   .accordion {
@@ -23,48 +23,91 @@
     padding: 15px;
     cursor: pointer;
     font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    text-align: center;
     transition: background-color 0.2s;
+    border-radius: 4px;
   }
   
   .accordion-header:hover {
     background-color: #c0d6f0;
   }
   
-  .accordion-icon {
-    transition: transform 0.3s;
-    font-size: 20px;
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    padding: 1rem;
+    overflow-y: auto;
   }
   
-  .accordion-icon.open {
-    transform: rotate(180deg);
+  .modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   
-  .accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-    padding: 0 15px;
+  .modal-content {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
   }
   
-  .accordion-content.open {
-    max-height: 1000px;
-    padding: 15px;
+  .modal-header {
+    background-color: #D7E7F8;
+    padding: 20px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   
-  .accordion-content p {
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  
+  .close-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  
+  .close-btn:hover {
+    color: #000;
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  .modal-body p {
     margin: 10px 0;
     line-height: 1.6;
   }
   
-  .accordion-content ul {
+  .modal-body ul {
     margin: 10px 0;
     padding-left: 20px;
   }
   
-  .accordion-content li {
+  .modal-body li {
     margin: 5px 0;
   }
   
@@ -77,36 +120,46 @@
 </head>
 <body>
   <div class="accordion">
-    <div class="accordion-header" onclick="toggleAccordion()">
-      <span>Example</span>
-      <span class="accordion-icon" id="icon">▼</span>
+    <div class="accordion-header" onclick="openModal()">
+      Click to view example
     </div>
-    <div class="accordion-content" id="content">
-      <p>A maintenance worker was using an angle grinder to cut metal brackets. The workstation was close to a storage shelf containing cardboard boxes and oily rags. During cutting, sparks ignited the rags, causing a small fire. Thankfully it was quickly extinguished, and no injuries occurred.</p>
-      
-      <p class="section-title">What went wrong:</p>
-      <ul>
-        <li>Work area was not cleared of combustibles</li>
-        <li>No spark shield in place</li>
-        <li>Task was considered "routine," so risks were overlooked</li>
-      </ul>
-      
-      <p class="section-title">Applying the Hierarchy of Controls:</p>
-      <p><strong>Elimination:</strong> Move grinding work to a designated metal-working area instead of near flammables.</p>
-      <p><strong>Substitution:</strong> Use a cold-cut saw to remove sparks entirely.</p>
-      <p><strong>Engineering Controls:</strong> Install spark guards and fire-resistant barriers.</p>
-      <p><strong>Administrative Controls:</strong> Pre-task hazard review, fire watch, housekeeping rules.</p>
-      <p><strong>PPE:</strong> Fire-resistant gloves, face shield, safety glasses.</p>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Example</h2>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>A maintenance worker was using an angle grinder to cut metal brackets. The workstation was close to a storage shelf containing cardboard boxes and oily rags. During cutting, sparks ignited the rags, causing a small fire. Thankfully it was quickly extinguished, and no injuries occurred.</p>
+        
+        <p class="section-title">What went wrong:</p>
+        <ul>
+          <li>Work area was not cleared of combustibles</li>
+          <li>No spark shield in place</li>
+          <li>Task was considered "routine," so risks were overlooked</li>
+        </ul>
+        
+        <p class="section-title">Applying the Hierarchy of Controls:</p>
+        <p><strong>Elimination:</strong> Move grinding work to a designated metal-working area instead of near flammables.</p>
+        <p><strong>Substitution:</strong> Use a cold-cut saw to remove sparks entirely.</p>
+        <p><strong>Engineering Controls:</strong> Install spark guards and fire-resistant barriers.</p>
+        <p><strong>Administrative Controls:</strong> Pre-task hazard review, fire watch, housekeeping rules.</p>
+        <p><strong>PPE:</strong> Fire-resistant gloves, face shield, safety glasses.</p>
+      </div>
     </div>
   </div>
 
   <script>
-    function toggleAccordion() {
-      const content = document.getElementById('content');
-      const icon = document.getElementById('icon');
-      
-      content.classList.toggle('open');
-      icon.classList.toggle('open');
+    function openModal() {
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal(event) {
+      if (!event || event.target.id === 'modal') {
+        document.getElementById('modal').classList.remove('active');
+      }
     }
   </script>
 </body>
